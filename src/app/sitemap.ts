@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getPostSlugs } from "@/lib/blog";
+import { getPostBySlug, getPostSlugs } from "@/lib/blog";
 import { neighborhoods } from "@/lib/neighborhoods";
 
 const base =
@@ -20,24 +20,20 @@ const staticRoutes = [
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
-
   const entries: MetadataRoute.Sitemap = [
     ...staticRoutes.map((path) => ({
       url: `${base}${path}`,
-      lastModified,
       changeFrequency: "weekly" as const,
       priority: path === "/" ? 1 : 0.8,
     })),
     ...neighborhoods.map((n) => ({
       url: `${base}/neighborhoods/${n.slug}`,
-      lastModified,
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
     ...getPostSlugs().map((slug) => ({
       url: `${base}/blog/${slug}`,
-      lastModified,
+      lastModified: getPostBySlug(slug)?.date || undefined,
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),

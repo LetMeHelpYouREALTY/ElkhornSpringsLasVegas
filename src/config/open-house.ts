@@ -27,9 +27,9 @@ export type ValidatedOpenHouseEvent = Omit<OpenHouseEventInput, "isOnline">;
 export const openHouseHeadline = `Open houses in ${siteIdentity.primaryArea} (${siteIdentity.zip})`;
 
 export const openHouseScheduleLine =
-  "Saturday–Sunday, April 11–12, 2026 — confirm times below or call before you drive over.";
+  "Weekend open houses in Elkhorn Springs post here as listings schedule them. Call to confirm the next date and time before you drive over.";
 
-export const openHouseSubcopy = `Tour-ready homes in the master plan this weekend. Questions? ${agent.name} is at ${phones.primaryCta}.`;
+export const openHouseSubcopy = `Tour-ready homes in the master plan, plus private showings any day. Questions? ${agent.name} is at ${phones.primaryCta}.`;
 
 export function getMapEmbedSrc(): string {
   const fromEnv = process.env.NEXT_PUBLIC_OPEN_HOUSE_MAP_EMBED?.trim();
@@ -77,7 +77,7 @@ export const openHouseFaqs: { question: string; answer: string }[] = [
   },
   {
     question: `Do I need an appointment for an open house in ${siteIdentity.zip}?`,
-    answer: `Open houses listed for this weekend are typically drop-in during posted hours. If you want a private tour or a different time, call ${phones.primaryCta} and ask for ${agent.name}.`,
+    answer: `Posted open houses are typically drop-in during posted hours. If you want a private tour or a different time, call ${phones.primaryCta} and ask for ${agent.name}.`,
   },
   {
     question: `What should I bring to an open house in Elkhorn Springs?`,

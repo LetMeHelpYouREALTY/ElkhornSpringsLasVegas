@@ -28,7 +28,7 @@ export function OpenHouseMapSection() {
         <header className="max-w-3xl space-y-3">
           <p className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-card/90 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-primary">
             <MapPin className="size-3.5 shrink-0" aria-hidden />
-            This weekend · {siteIdentity.zip}
+            Open houses · {siteIdentity.zip}
           </p>
           <h2 id="open-houses-heading" className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
             {openHouseHeadline}
